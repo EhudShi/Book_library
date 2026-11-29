@@ -1,67 +1,65 @@
-/* Shared styles for every book summary page. Tokens come from theme.css.
-   Each book sets its own --accent / --accent-soft (used for its labels and quotes). */
+/* Shared styles for every book summary page ("התוכנית שלי"). Tokens come from theme.css.
+   book.js splits the page into three views: צעדים (steps), רעיונות (ideas), סיכום (the full summary).
+   Without JavaScript the whole summary simply shows in order. */
 @import url("theme.css");
-:root{--accent:var(--fg);--accent-soft:var(--primary-soft);--display:var(--font);--body:var(--font)}
+:root{--accent:var(--fg);--accent-soft:var(--primary-soft)}
 
 .topnav{direction:rtl;max-width:700px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:18px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
-.topnav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+  padding:14px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.topnav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.topnav a::before{content:"→";font-size:17px}
 .topnav a:hover{color:var(--fg)}
-.topnav .pill:empty{display:none}
-.topnav .pill{background:var(--surface);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
 
-.wrap{direction:rtl;max-width:700px;margin:0 auto;padding-block:20px 72px;
+.wrap{direction:rtl;max-width:700px;margin:0 auto;padding-block:12px 72px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  display:flex;flex-direction:column;gap:32px}
-h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0;line-height:1.25}
-h1{font-family:var(--serif);font-size:clamp(30px,6.5vw,44px);font-weight:600;line-height:1.15}
-h2{font-size:21px;font-weight:600;display:flex;gap:10px;align-items:center}
-h2 .n{flex:none;width:28px;height:28px;border-radius:9px;background:var(--primary-soft);color:var(--fg);display:grid;place-items:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+  display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--font);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(28px,6.5vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:21px;font-weight:700;display:flex;gap:10px;align-items:center}
+h2 .n{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--outline);color:var(--fg);display:grid;place-items:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 p{margin:0}
 ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}
 strong{font-weight:700}
 .meta{color:var(--muted);font-size:14px}
 header{display:flex;flex-direction:column;gap:12px}
-.lead{font-size:19px}
+.lead{font-size:1.1em;font-family:var(--read)}
 
-section{display:flex;flex-direction:column;gap:12px;padding-top:28px;border-top:1px solid var(--line)}
-.key{font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.5;padding-inline-start:14px;border-inline-start:3px solid var(--highlight)}
+section{display:flex;flex-direction:column;gap:12px;padding-top:26px;border-top:1px solid var(--line);font-family:var(--read)}
+section h2{font-family:var(--font)}
+.key{font-size:1.1em;font-weight:500;line-height:1.55;padding:12px 14px;border-radius:var(--r);background:var(--primary-soft);border-inline-start:4px solid var(--highlight)}
+:root[data-theme="eink"] .key{border:2px solid #000;border-inline-start-width:6px;font-weight:700}
 blockquote{margin:0;padding:4px 16px;border-inline-start:3px solid var(--accent);color:var(--muted)}
 blockquote cite{display:block;font-style:normal;font-size:14px;margin-top:4px}
 
-/* Idea deck, built by book.js from each section's .key line */
-.deck{display:flex;flex-direction:column;gap:12px}
-.deck-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.deck-head h2{font-size:18px}
-.deck-head span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
-.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;margin-inline:-2px;scrollbar-width:none}
-.cards::-webkit-scrollbar{display:none}
-.fc{flex:0 0 88%;scroll-snap-align:center;background:var(--surface);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:170px;
-  box-shadow:var(--shadow),0 10px 0 -4px var(--primary-soft),0 18px 0 -8px var(--track)}
-.fc small{color:var(--fg);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
-.fc .ch{color:var(--muted);font-size:14px;margin-top:-6px}
-.fc .idea{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.45}
-.fc a{margin-top:auto;font-size:14px;color:var(--muted);text-decoration:none;font-weight:500}
-.fc a:hover{color:var(--fg)}
-.dots{display:flex;gap:6px;justify-content:center}
-.dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:var(--track);cursor:pointer}
-.dots button[aria-current="true"]{width:20px;background:var(--fg)}
-@media (prefers-reduced-motion:no-preference){.cards{scroll-behavior:smooth}.dots button{transition:width .2s ease}}
-@media (min-width:640px){.fc{flex-basis:70%}}
+/* ---------- The plan bar: progress + view switcher (added by book.js) ---------- */
+.plan{display:flex;flex-direction:column;gap:12px}
+.plan-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.plan-row b{color:var(--fg);font-weight:700}
+.seg-wrap{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:8px;margin-block:-8px}
+.seg{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;border:2px solid var(--outline);border-radius:12px;padding:3px;gap:3px;background:var(--surface)}
+.seg button{font:inherit;font-size:15px;font-weight:500;color:var(--fg);background:none;border:0;border-radius:8px;min-height:40px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--fg);color:var(--bg);font-weight:700}
+.panel{display:flex;flex-direction:column;gap:28px}
+.panel[hidden]{display:none}
 
-/* Practical steps as a checklist */
-.todo{background:var(--surface);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--highlight)}
+/* ---------- Steps ---------- */
+.todo{display:flex;flex-direction:column;gap:12px}
 .todo h2{font-size:20px}
-.todo ul{list-style:none;padding:0;gap:4px}
-.todo .weeks{display:flex;flex-direction:column;gap:4px}
-.todo .weeks li{background:none;border:0;padding:0}
-.todo .weeks b{color:var(--fg);font-size:15px;display:block}
-.todo-progress{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.todo-progress .bar{flex:1}
-.step{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-radius:12px;cursor:pointer}
-.step:hover{background:var(--bg)}
-.step input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:3px 0 0;border:2px solid var(--fg);border-radius:7px;cursor:pointer;display:grid;place-items:center}
-.step input::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
-.step input:checked{background:var(--fg)}
-.step input:checked::after{opacity:1}
-.step input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.todo ul{list-style:none;padding:0;gap:10px}
+.todo .weeks li b{display:block;font-size:14px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.todo .weeks li.now b::after{content:" · השבוע";color:var(--fg)}
+.step{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:var(--r);border:2px solid var(--outline);background:var(--surface);cursor:pointer}
+.step:has(.check:checked){border-color:var(--line)}
+.step .check:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+.todo-done{padding:14px;border-radius:var(--r);background:var(--highlight);color:var(--on-highlight);font-weight:700}
+.todo-done[hidden]{display:none}
+
+/* ---------- Ideas ---------- */
+.ideas{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;counter-reset:idea}
+.ideas li{border:2px solid var(--outline);border-radius:var(--r);background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:8px}
+.ideas .ch{font-size:14px;color:var(--muted);font-weight:500}
+.ideas .ch::before{counter-increment:idea;content:counter(idea) " · ";font-variant-numeric:tabular-nums}
+.ideas .idea{font-family:var(--read);font-size:1.12em;font-weight:500;line-height:1.5}
+.ideas a{align-self:flex-start;font-size:14px;color:var(--muted);font-weight:500;min-height:32px;display:inline-flex;align-items:center}
+.ideas a:hover{color:var(--fg)}
+.plan:empty{display:none}
