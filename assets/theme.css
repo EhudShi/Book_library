@@ -1,32 +1,61 @@
-/* Shared design tokens for the whole site ("כרטיסי זיכרון" concept, palette "שמיים ומשמש").
-   Sky (#B9DCEB) and apricot (#F6C9A8) are fills only; all text, control borders and progress use --fg (#263E50) for AA contrast. */
+/* Shared design tokens for the whole site. Direction "התוכנית שלי": the library as a tool for applying books.
+   Palette "שמיים ומשמש": sky (#B9DCEB) and apricot (#F6C9A8) are fills only; text, outlines and progress use --fg for AA contrast.
+   Four display modes: auto (follows the device), light, dark, and e-ink (pure black on white, no motion, larger serif reading text).
+   assets/theme.js sets data-theme on <html> before the page paints. */
 :root{
   --bg:#EAF5FA;          /* page background: very light sky */
   --surface:#FFF9F2;     /* cards, sheets: warm off-white */
-  --fg:#263E50;          /* text, icons, strong controls: deep blue-gray */
+  --fg:#263E50;          /* text, icons, outlines, progress: deep blue-gray */
   --muted:#55697a;       /* secondary text (5.1:1 on --bg) */
-  --line:#d3e4ec; --chip:#d9ecf4; --track:#d3e4ec;
-  --primary:#B9DCEB;     /* flashcard front, selected states */
-  --on-primary:#263E50;
-  --primary-soft:#d9ecf4;
-  --highlight:#F6C9A8;   /* apricot: small accents and the main "remembered" action */
-  --on-highlight:#263E50;
-  --font:"Google Sans",system-ui,sans-serif;   /* running text */
-  --serif:"Fredoka","Google Sans",sans-serif;  /* headings and ideas (name kept for compatibility) */
-  --shadow:none;
+  --line:#cfe0e8;        /* hairlines */
+  --outline:#263E50;     /* the 2px outline of the main working surfaces */
+  --chip:#d9ecf4; --track:#cfe0e8;
+  --primary:#B9DCEB; --on-primary:#263E50; --primary-soft:#d9ecf4;
+  --highlight:#F6C9A8; --on-highlight:#263E50;
+  --font:"Google Sans",system-ui,sans-serif;  /* the whole interface */
+  --serif:var(--font);                        /* kept for older book pages */
+  --read:var(--font);                         /* running text of a summary; e-ink switches it to a book serif */
+  --size:17px; --lh:1.65;
+  --r:14px;              /* one radius for surfaces */
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1a22; --surface:#16242e; --fg:#e6f1f7; --muted:#9fb4c2; --line:#24394a; --chip:#1d3040; --track:#24394a;
-  --primary-soft:#1d3040; color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){
+  --bg:#0f1a22; --surface:#16242e; --fg:#e6f1f7; --muted:#9fb4c2; --line:#24394a; --outline:#7f97a8;
+  --chip:#1d3040; --track:#2a4152; --primary:#2b4a5e; --on-primary:#e6f1f7; --primary-soft:#1d3040; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f1a22; --surface:#16242e; --fg:#e6f1f7; --muted:#9fb4c2; --line:#24394a; --chip:#1d3040; --track:#24394a;
-  --primary-soft:#1d3040; color-scheme:dark}
+  --bg:#0f1a22; --surface:#16242e; --fg:#e6f1f7; --muted:#9fb4c2; --line:#24394a; --outline:#7f97a8;
+  --chip:#1d3040; --track:#2a4152; --primary:#2b4a5e; --on-primary:#e6f1f7; --primary-soft:#1d3040; color-scheme:dark}
+/* E-ink: two inks only, no fills that turn into muddy grey, no animation (every frame is a slow refresh). */
+:root[data-theme="eink"]{
+  --bg:#fff; --surface:#fff; --fg:#000; --muted:#1a1a1a; --line:#000; --outline:#000;
+  --chip:#fff; --track:#fff; --primary:#fff; --on-primary:#000; --primary-soft:#fff;
+  --highlight:#000; --on-highlight:#fff; --accent:#000; --accent-soft:#fff;
+  --read:"Frank Ruhl Libre","Google Sans",serif; --size:19px; --lh:1.8; color-scheme:light}
+:root[data-theme="eink"] *,:root[data-theme="eink"] *::before,:root[data-theme="eink"] *::after{
+  transition:none!important;animation:none!important;scroll-behavior:auto!important;box-shadow:none!important;text-shadow:none!important}
+
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.65}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:var(--size);line-height:var(--lh)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-.bar{height:6px;background:var(--track);border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--fg);border-radius:3px;width:0}
-@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s ease}}
+
+/* Progress meter (named .meter so book pages can keep their own .bar charts) */
+.meter{height:8px;background:var(--track);border-radius:4px;overflow:hidden;border:1px solid transparent}
+.meter i{display:block;height:100%;background:var(--fg);border-radius:4px;width:0}
+:root[data-theme="eink"] .meter{border-color:#000}
+@media (prefers-reduced-motion:no-preference){.meter i{transition:width .3s ease}}
+
+/* Display mode picker: a native select, so it works well with touch, keyboard and screen readers */
+.mode{position:relative;display:inline-flex;align-items:center}
+.mode select{font:inherit;font-size:14px;font-weight:500;color:var(--fg);background:transparent;border:1.5px solid var(--line);border-radius:999px;
+  padding:5px 12px 5px 30px;min-height:34px;appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);
+  background-size:5px 5px;background-repeat:no-repeat;background-position:14px 55%,9px 55%}
+.mode select:hover{border-color:var(--outline)}
+
+/* Checkbox shared by the home page and the book pages */
+.check{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:2px solid var(--fg);border-radius:7px;cursor:pointer;display:grid;place-items:center;background:transparent}
+.check::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.check:checked{background:var(--fg)}
+.check:checked::after{opacity:1}
