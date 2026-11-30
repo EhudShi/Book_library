@@ -34,7 +34,7 @@ h1{font-size:clamp(30px,7vw,40px);font-weight:700;letter-spacing:-.01em}
 .days .on i{background:var(--primary);border-color:var(--primary)}
 .days .today{color:var(--fg);font-weight:700}
 .days .today i{border:2px solid var(--outline)}
-:root[data-theme="eink"] .days .on i{background:#000;border-color:#000}
+:root[data-theme^="eink"] .days .on i{background:var(--fg);border-color:var(--fg)}
 
 /* Open steps: the main working surface, outlined, no shadow */
 .open{border:2px solid var(--outline);border-radius:var(--r);background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:6px}
@@ -56,13 +56,13 @@ h1{font-size:clamp(30px,7vw,40px);font-weight:700;letter-spacing:-.01em}
 .face{grid-area:1/1;border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px;min-height:180px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .front{background:var(--primary);color:var(--on-primary)}
 .back{background:var(--surface);color:var(--fg);border:2px solid var(--outline);transform:rotateY(180deg)}
-:root[data-theme="eink"] .front{border:2px solid #000}
+:root[data-theme^="eink"] .front{border:2px solid var(--fg)}
 .flip.on .front{transform:rotateY(-180deg)}
 .flip.on .back{transform:rotateY(0)}
 @media (prefers-reduced-motion:no-preference){.face{transition:transform .5s cubic-bezier(.2,.7,.2,1)}}
 @media (prefers-reduced-motion:reduce){.flip.on .front{visibility:hidden}.flip:not(.on) .back{visibility:hidden}}
-:root[data-theme="eink"] .flip.on .front{visibility:hidden}
-:root[data-theme="eink"] .flip:not(.on) .back{visibility:hidden}
+:root[data-theme^="eink"] .flip.on .front{visibility:hidden}
+:root[data-theme^="eink"] .flip:not(.on) .back{visibility:hidden}
 .front .q{margin:0;font-size:clamp(21px,5vw,26px);font-weight:700;line-height:1.3;text-wrap:balance}
 .face .src{font-size:14px;opacity:.85}
 .back .idea{margin:0;font-family:var(--read);font-size:clamp(20px,4.6vw,24px);font-weight:500;line-height:1.45;text-wrap:pretty}
@@ -70,8 +70,8 @@ h1{font-size:clamp(30px,7vw,40px);font-weight:700;letter-spacing:-.01em}
 .act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
 .act button,.act a{font:inherit;font-size:15px;font-weight:500;border:2px solid transparent;border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;text-decoration:none;color:inherit;background:var(--chip)}
 .front .act button{background:var(--on-primary);color:var(--primary);font-weight:700}
-:root[data-theme="eink"] .front .act button{background:#000;color:#fff}
-:root[data-theme="eink"] .act button{border-color:#000}
+:root[data-theme^="eink"] .front .act button{background:var(--fg);color:var(--bg)}
+:root[data-theme^="eink"] .act button{border-color:var(--fg)}
 .act .yes{background:var(--highlight);color:var(--on-highlight);font-weight:700}
 .act a{background:none;color:var(--muted);margin-inline-start:auto;padding-inline:4px;display:inline-flex;align-items:center}
 .act a:hover{color:var(--fg)}
@@ -96,7 +96,7 @@ h1{font-size:clamp(30px,7vw,40px);font-weight:700;letter-spacing:-.01em}
 .ring circle{fill:none;stroke-width:3.5}
 .ring .t{stroke:var(--track)}
 .ring .p{stroke:var(--fg);stroke-linecap:round}
-:root[data-theme="eink"] .ring .t{stroke:#000;stroke-width:1}
+:root[data-theme^="eink"] .ring .t{stroke:var(--fg);stroke-width:1}
 .ring.zero{color:var(--muted)}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
 footer{color:var(--muted);font-size:14px;text-align:center}
@@ -267,7 +267,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
     });
   }
   function next(){ bi = (bi + 1) % books.length; if (bi === today % books.length) ii++; show(); }
-  function instant(){ return document.documentElement.dataset.theme === 'eink' || matchMedia('(prefers-reduced-motion:reduce)').matches; }
+  function instant(){ return /^eink/.test(document.documentElement.dataset.theme || '') || matchMedia('(prefers-reduced-motion:reduce)').matches; }
   function advance(){ setFlipped(false); tries = 0; setTimeout(next, instant() ? 0 : 280); }
   $('d-flip').onclick = function(){ setFlipped(true); };
   $('d-next').onclick = advance;

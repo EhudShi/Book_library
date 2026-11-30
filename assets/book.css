@@ -22,12 +22,12 @@ ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px
 strong{font-weight:700}
 .meta{color:var(--muted);font-size:14px}
 header{display:flex;flex-direction:column;gap:12px}
-.lead{font-size:1.1em;font-family:var(--read)}
+.lead{font-size:1.1em;font-family:var(--read);font-weight:var(--read-w,400)}
 
-section{display:flex;flex-direction:column;gap:12px;padding-top:26px;border-top:1px solid var(--line);font-family:var(--read)}
+section{display:flex;flex-direction:column;gap:12px;padding-top:26px;border-top:1px solid var(--line);font-family:var(--read);font-weight:var(--read-w,400)}
 section h2{font-family:var(--font)}
 .key{font-size:1.1em;font-weight:500;line-height:1.55;padding:12px 14px;border-radius:var(--r);background:var(--primary-soft);border-inline-start:4px solid var(--highlight)}
-:root[data-theme="eink"] .key{border:2px solid #000;border-inline-start-width:6px;font-weight:700}
+:root[data-theme^="eink"] .key{border:2px solid var(--fg);border-inline-start-width:6px;font-weight:700}
 blockquote{margin:0;padding:4px 16px;border-inline-start:3px solid var(--accent);color:var(--muted)}
 blockquote cite{display:block;font-style:normal;font-size:14px;margin-top:4px}
 
