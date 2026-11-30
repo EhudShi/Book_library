@@ -10,8 +10,9 @@ The library is a tool for applying books, not a shelf.
 - Palette Sky & Apricot: sky and apricot are fills only; text, outlines and progress use --fg for AA contrast.
 
 ## Display modes
-auto / light / dark / e-ink, picked with a native select (`select[data-mode]`), saved as `lib:theme`, applied in `<head>` by `assets/theme.js`.
+auto / light / dark / e-ink day / e-ink night, picked with a native select (`select[data-mode]`), saved as `lib:theme`, applied in `<head>` by `assets/theme.js`.
 E-ink: black on white only, no fills that render as muddy grey, no transitions or animations, no shadows, Frank Ruhl Libre for running text at 19px / 1.8. Per-book colors must map to black in e-ink.
+E-ink night (`eink-dark`, added 2026-11-30): the same rules reversed, white on pure black, reading text weight 500 and line-height 1.85 so thin white strokes stay sharp. Shared e-ink rules use `[data-theme^="eink"]` and tokens (var(--fg)/var(--bg)), never hard-coded #000/#fff.
 
 ## KEEP / REFINE / REPLACE / INTRODUCE (audit 2026-11-29)
 - KEEP: daily flashcard, steps checklist with local progress, search and topic chips, zero-effort adding of a book, palette, bookmark icon.

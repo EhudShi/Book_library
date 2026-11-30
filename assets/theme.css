@@ -26,12 +26,20 @@
   --bg:#0f1a22; --surface:#16242e; --fg:#e6f1f7; --muted:#9fb4c2; --line:#24394a; --outline:#7f97a8;
   --chip:#1d3040; --track:#2a4152; --primary:#2b4a5e; --on-primary:#e6f1f7; --primary-soft:#1d3040; color-scheme:dark}
 /* E-ink: two inks only, no fills that turn into muddy grey, no animation (every frame is a slow refresh). */
+/* E-ink day */
 :root[data-theme="eink"]{
   --bg:#fff; --surface:#fff; --fg:#000; --muted:#1a1a1a; --line:#000; --outline:#000;
   --chip:#fff; --track:#fff; --primary:#fff; --on-primary:#000; --primary-soft:#fff;
   --highlight:#000; --on-highlight:#fff; --accent:#000; --accent-soft:#fff;
-  --read:"Frank Ruhl Libre","Google Sans",serif; --size:19px; --lh:1.8; color-scheme:light}
-:root[data-theme="eink"] *,:root[data-theme="eink"] *::before,:root[data-theme="eink"] *::after{
+  --read:"Frank Ruhl Libre","Google Sans",serif; --size:19px; --lh:1.8; --read-w:400; color-scheme:light}
+/* E-ink night: the same two inks reversed, for reading in the dark (frontlit or not). Slightly heavier and airier text,
+   because thin white strokes on black blur on e-paper. */
+:root[data-theme="eink-dark"]{
+  --bg:#000; --surface:#000; --fg:#fff; --muted:#e8e8e8; --line:#fff; --outline:#fff;
+  --chip:#000; --track:#000; --primary:#000; --on-primary:#fff; --primary-soft:#000;
+  --highlight:#fff; --on-highlight:#000; --accent:#fff; --accent-soft:#000;
+  --read:"Frank Ruhl Libre","Google Sans",serif; --size:19px; --lh:1.85; --read-w:500; color-scheme:dark}
+:root[data-theme^="eink"] *,:root[data-theme^="eink"] *::before,:root[data-theme^="eink"] *::after{
   transition:none!important;animation:none!important;scroll-behavior:auto!important;box-shadow:none!important;text-shadow:none!important}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -43,7 +51,7 @@ a{color:inherit}
 /* Progress meter (named .meter so book pages can keep their own .bar charts) */
 .meter{height:8px;background:var(--track);border-radius:4px;overflow:hidden;border:1px solid transparent}
 .meter i{display:block;height:100%;background:var(--fg);border-radius:4px;width:0}
-:root[data-theme="eink"] .meter{border-color:#000}
+:root[data-theme^="eink"] .meter{border-color:var(--fg)}
 @media (prefers-reduced-motion:no-preference){.meter i{transition:width .3s ease}}
 
 /* Display mode picker: a native select, so it works well with touch, keyboard and screen readers */
