@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הצעדים שלי · הספרייה שלי</title>
+<meta name="description" content="סיכומי ספרים בעברית">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="הספרייה">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#EAF5FA">
+<script src="assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Bona+Nova:wght@400;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+/* Steps (the bonus): every open step across the books, grouped by book. */
+.days{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.days i{display:block;width:100%;max-width:40px;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line)}
+.days .on i{background:var(--primary);border-color:var(--primary)}
+.days .today{color:var(--fg);font-weight:700}
+.days .today i{border:2px solid var(--outline)}
+:root[data-theme^="eink"] .days .on i{background:var(--fg);border-color:var(--fg)}
+.all{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.all .meter{flex:1}
+.group{border:2px solid var(--outline);border-radius:var(--r);background:var(--surface);padding:6px 16px 4px}
+.group .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0 8px;text-decoration:none;color:inherit}
+.group .gh b{font-family:var(--display);font-size:19px}
+.group .gh span{font-size:13px;color:var(--muted);white-space:nowrap}
+.groups{display:flex;flex-direction:column;gap:14px}
+</style>
+</head>
+<body data-tab="steps">
+<div class="wrap">
+  <div class="top">
+    <span class="brand"><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 1h14v20l-7-5-7 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>הספרייה שלי</span>
+    <span class="mode"><select data-mode aria-label="מצב תצוגה"></select></span>
+  </div>
+
+  <section aria-labelledby="h1">
+    <h1 id="h1">הצעדים שלי</h1>
+    <p class="sub">צעדים קטנים מתוך הספרים, לנסות בשבוע הקרוב.</p>
+    <ul class="days" id="days" aria-label="ימים שפתחת את הספרייה השבוע"></ul>
+  </section>
+  <div class="all" id="all" hidden><div class="meter"><i id="all-bar"></i></div><span id="all-txt"></span></div>
+  <div class="groups" id="groups"></div>
+  <footer>נבנה עם Claude</footer>
+</div>
+<script src="books.js"></script>
+<script src="assets/lib.js"></script>
+<script>
+(function(){
+  var L = window.LIB, books = L.books, esc = L.esc, store = L.store;
+  var now = new Date(), today = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 864e5), dow = now.getDay();
+  var days = (store.get('lib:days') || []).filter(function(d){ return d > today - 14; });
+  if (days.indexOf(today) === -1){ days.push(today); store.set('lib:days', days); }
+  document.getElementById('days').innerHTML = ['א','ב','ג','ד','ה','ו','ש'].map(function(n, i){
+    var d = today - dow + i; return '<li class="' + (days.indexOf(d) !== -1 ? 'on ' : '') + (i === dow ? 'today' : '') + '"><i></i>' + n + '</li>';
+  }).join('');
+  var pages = [];
+  function render(){
+    var done = 0, total = 0, html = '';
+    books.forEach(function(b, bi){
+      var steps = pages[bi].steps; if (!steps.length) return;
+      var saved = store.get('lib:steps:' + b.slug) || [];
+      var n = steps.filter(function(s, i){ return saved[i]; }).length; done += n; total += steps.length;
+      store.set('lib:progress:' + b.slug, { done: n, total: steps.length });
+      var open = []; steps.forEach(function(s, i){ if (!saved[i]) open.push(i); });
+      if (!open.length) return;
+      if (steps[open[0]].week) open = open.slice(0, 1);   // a weekly plan shows only this week
+      html += '<div class="group"><a class="gh" href="books/' + esc(b.slug) + '"><b>' + esc(b.title) + '</b><span>' + n + '/' + steps.length + ' יושמו</span></a>' +
+        open.map(function(i){ return '<label class="task"><input type="checkbox" class="check" data-b="' + bi + '" data-i="' + i + '"><span>' + esc(steps[i].text) + (steps[i].week ? '<small>' + esc(steps[i].week) + '</small>' : '') + '</span></label>'; }).join('') + '</div>';
+    });
+    document.getElementById('groups').innerHTML = html || '<p class="empty">' + (total ? 'אין צעדים פתוחים. יישמת את כל מה שבספרייה.' : 'לספרים כאן עוד אין צעדים לנסות.') + '</p>';
+    document.getElementById('all').hidden = !total;
+    document.getElementById('all-bar').style.width = total ? (100 * done / total) + '%' : 0;
+    document.getElementById('all-txt').textContent = done + ' מתוך ' + total + ' צעדים יושמו';
+    if (window.libBadge) libBadge();
+  }
+  var pending;
+  document.getElementById('groups').addEventListener('change', function(e){
+    var t = e.target; if (!t.dataset.b) return;
+    var b = books[+t.dataset.b], n = L.setStep(b.slug, +t.dataset.i, t.checked, pages[+t.dataset.b].steps.length);
+    if (t.checked && window.libToast) libToast('הצעד סומן. ' + n + ' מתוך ' + pages[+t.dataset.b].steps.length + ' בספר הזה');
+    clearTimeout(pending); pending = setTimeout(render, 1200);
+  });
+  Promise.all(books.map(L.pageOf)).then(function(p){ pages = p; render(); });
+})();
+</script>
+</body>
+</html>

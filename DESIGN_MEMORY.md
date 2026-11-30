@@ -2,7 +2,16 @@
 
 Hebrew RTL, phone-first personal site of book summaries. Static HTML/CSS/JS on Vercel. Tokens live in `assets/theme.css`.
 
-## Current direction: "התוכנית שלי" (chosen 2026-11-29)
+## Current direction: "ספרייה לקריאה" (chosen 2026-11-30, built 2026-12-01)
+Reading is the center; applying steps is a bonus. App shell with a bottom tab bar: קריאה (home) / ספרייה (library) / צעדים (steps).
+- Home: greeting, "המשך לקרוא" (last book and chapter, minutes left), review flip card "רעיון לזכור", "הבא על המדף", one open step as a bonus.
+- Book page: header with chapters / minutes / read count and a continue button; tabs פרקים (table of contents with read state) / רעיונות / צעדים.
+- Reader: one chapter at a time (#sN in the URL, so Back works), progress line, swipe right or arrow-left for the next chapter, chapter counts as read at its end, one open step at the end of every chapter, tab bar hides while scrolling down.
+- Checking a step pops the box (200ms) and shows a short toast. Both are off in e-ink and reduced motion.
+- Type: Bona Nova only for big titles (book and chapter names, with lining numerals), Heebo for everything else including reading text. E-ink modes still read in Frank Ruhl Libre. Ploni can replace Heebo once licensed woff2 files exist.
+- Local storage keys: lib:read:<slug> {read[], last}, lib:readp:<slug>, lib:last {slug, ch}, plus the older lib:steps / lib:progress.
+
+## Previous direction: "התוכנית שלי" (2026-11-29 to 2026-12-01)
 The library is a tool for applying books, not a shelf.
 - Home: "השבוע שלי" (date, streak, 7-day strip), the 3 next open steps across all books (checkable on the spot), a review flip card, then books with progress rings.
 - Book page: progress line ("שבוע 2 מתוך 4 · 1/4 צעדים"), sticky segmented control צעדים / רעיונות / סיכום. First visit opens the summary; afterwards the last view is remembered. Links to #sN open the summary.
@@ -21,6 +30,7 @@ E-ink night (`eink-dark`, added 2026-11-30): the same rules reversed, white on p
 - INTRODUCE: weekly view, open steps across books, per-book views, e-ink mode.
 
 ## Rejected
+- Upgrade round 2026-11-30: A "קריאה עמוקה" and B "אפליקציה בכיס" were merged into the current direction; C "יומן יישום" (notes per step) postponed until notes can sync between devices.
 - "ספר פתוח" (editorial, Bellefair) and "חפיסה" (full-screen card stack with tab bar): offered 2026-11-29, user chose "התוכנית שלי".
 - Fredoka headings were used 2026-11-26 to 11-29; dropped with direction B (single family). Restoring it is a one-token change (--serif / heading font).
 

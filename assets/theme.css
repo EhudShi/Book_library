@@ -1,4 +1,5 @@
-/* Shared design tokens for the whole site. Direction "התוכנית שלי": the library as a tool for applying books.
+/* Shared design tokens for the whole site. Direction "ספרייה לקריאה" (2026-12-01): an app shell (bottom tab bar) around reading;
+   applying steps is a bonus. Type: Bona Nova only for big titles (book and chapter names), Heebo for everything else.
    Palette "שמיים ומשמש": sky (#B9DCEB) and apricot (#F6C9A8) are fills only; text, outlines and progress use --fg for AA contrast.
    Four display modes: auto (follows the device), light, dark, and e-ink (pure black on white, no motion, larger serif reading text).
    assets/theme.js sets data-theme on <html> before the page paints. */
@@ -12,9 +13,11 @@
   --chip:#d9ecf4; --track:#cfe0e8;
   --primary:#B9DCEB; --on-primary:#263E50; --primary-soft:#d9ecf4;
   --highlight:#F6C9A8; --on-highlight:#263E50;
-  --font:"Google Sans",system-ui,sans-serif;  /* the whole interface */
-  --serif:var(--font);                        /* kept for older book pages */
+  --font:"Heebo",system-ui,sans-serif;        /* interface and reading text */
+  --display:"Bona Nova","Heebo",serif;        /* big titles only: book name, chapter name. Never for buttons or long text */
+  --serif:var(--display);                     /* kept for older book pages */
   --read:var(--font);                         /* running text of a summary; e-ink switches it to a book serif */
+  --tabbar:64px;
   --size:17px; --lh:1.65;
   --r:14px;              /* one radius for surfaces */
   color-scheme:light;
@@ -67,3 +70,30 @@ a{color:inherit}
 .check::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
 .check:checked{background:var(--fg)}
 .check:checked::after{opacity:1}
+
+/* ---------- Bottom tab bar (added by theme.js on every page) ---------- */
+body.has-tabs{padding-bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px))}
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--surface);border-top:1.5px solid var(--line);
+  display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--tabbar);text-decoration:none;color:var(--muted);font-size:12px;font-weight:500;position:relative}
+.tabbar svg{width:24px;height:24px;padding:1px;border-radius:8px}
+.tabbar a[aria-current="page"]{color:var(--fg);font-weight:700}
+.tabbar a[aria-current="page"] svg{background:var(--primary)}
+:root[data-theme^="eink"] .tabbar a[aria-current="page"] svg{background:none;outline:1.5px solid var(--fg)}
+.tabbar .badge{position:absolute;top:8px;inset-inline-start:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:var(--highlight);color:var(--on-highlight);font-size:11px;font-weight:700;line-height:17px;text-align:center}
+.tabbar .badge:empty{display:none}
+@media (prefers-reduced-motion:no-preference){.tabbar{transition:transform .25s ease}}
+body.bar-hidden .tabbar{transform:translateY(110%)}
+@media (min-width:900px){.tabbar{inset-inline:auto 50%;transform:translateX(50%);width:480px;border:1.5px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}
+  body.bar-hidden .tabbar{transform:translate(50%,110%)}}
+
+/* ---------- Toast: short confirmation after checking a step ---------- */
+.toast{position:fixed;inset-inline:16px;bottom:calc(var(--tabbar) + 12px + env(safe-area-inset-bottom,0px));z-index:45;max-width:440px;margin-inline:auto;
+  background:var(--fg);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:15px;font-weight:500;
+  opacity:0;transform:translateY(8px);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.toast i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--highlight);color:var(--on-highlight);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.toast{transition:opacity .2s ease,transform .2s ease}}
+/* The check moment: the box pops once when ticked */
+@media (prefers-reduced-motion:no-preference){.check:checked{animation:pop .2s ease-out}}
+@keyframes pop{50%{transform:scale(1.18)}}
