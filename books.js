@@ -2,6 +2,16 @@
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
+    slug: "atomic-habits",
+    title: "הרגלים אטומיים",
+    original: "Atomic Habits",
+    author: "ג׳יימס קליר",
+    category: "הרגלים",
+    added: "2026-11-28",
+    color: "#34489a",
+    blurb: "שינויים של 1% ביום מצטברים לתוצאות ענקיות. מערכות במקום מטרות, זהות במקום תוצאות, וארבעה חוקים: ברור, מושך, קל, מספק."
+  },
+  {
     slug: "introverted-leader",
     title: "זה בסדר להיות מנהל מופנם",
     original: "It's Okay to be an Introverted Leader",
