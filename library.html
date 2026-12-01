@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הספרייה · הספרייה שלי</title>
+<meta name="description" content="סיכומי ספרים בעברית">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="הספרייה">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#EAF5FA">
+<script src="assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Bona+Nova:wght@400;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+.tools{display:flex;flex-direction:column;gap:10px}
+.search{font:inherit;font-size:16px;padding:10px 16px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.search:focus{border-color:var(--outline);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:500;padding:4px 14px;min-height:36px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+</style>
+</head>
+<body data-tab="lib">
+<div class="wrap">
+  <div class="top">
+    <span class="brand"><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 1h14v20l-7-5-7 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>הספרייה שלי</span>
+    <span class="mode"><select data-mode aria-label="מצב תצוגה"></select></span>
+  </div>
+
+  <section aria-labelledby="h1">
+    <h1 id="h1">הספרייה</h1>
+    <p class="sub" id="count"></p>
+  </section>
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="חיפוש ספר, סופר או נושא" aria-label="חיפוש">
+    <div class="chips" id="chips" role="group" aria-label="סינון לפי נושא"></div>
+  </div>
+  <div id="grid"></div>
+  <footer>נבנה עם Claude</footer>
+</div>
+<script src="books.js"></script>
+<script src="assets/lib.js"></script>
+<script>
+(function(){
+  var L = window.LIB, books = L.books, esc = L.esc, store = L.store;
+  var grid = document.getElementById('grid'), q = document.getElementById('q'), chips = document.getElementById('chips');
+  var active = 'הכול', reads = {};
+  var cats = ['הכול'].concat(books.map(function(b){ return b.category; }).filter(function(c, i, a){ return c && a.indexOf(c) === i; }));
+  cats.forEach(function(c){
+    var btn = document.createElement('button'); btn.className = 'chip'; btn.type = 'button'; btn.textContent = c;
+    btn.onclick = function(){ active = c; render(); }; chips.appendChild(btn);
+  });
+  if (cats.length < 3) chips.hidden = true;
+  function render(){
+    var term = q.value.trim().toLowerCase();
+    Array.prototype.forEach.call(chips.children, function(b){ b.setAttribute('aria-pressed', b.textContent === active); });
+    var list = books.filter(function(b){
+      if (active !== 'הכול' && b.category !== active) return false;
+      return !term || [b.title, b.original, b.author, b.category, b.blurb].join(' ').toLowerCase().indexOf(term) !== -1;
+    });
+    var total = books.length;
+    document.getElementById('count').textContent = (list.length === total ? '' : list.length + ' מתוך ') + (total === 1 ? 'ספר אחד' : total + ' ספרים');
+    grid.innerHTML = list.length ? list.map(function(b){
+      var r = reads[b.slug] || store.get('lib:readp:' + b.slug) || { done: 0, total: 0 };
+      var pct = r.total ? Math.round(100 * r.done / r.total) : 0;
+      var p = store.get('lib:progress:' + b.slug);
+      var line = esc(b.author) + ' · ' + esc(b.category) + (r.total ? ' · ' + (r.done === r.total ? 'נקרא' : r.done ? r.done + '/' + r.total + ' פרקים' : r.total + ' פרקים') : '') +
+        (p && p.done ? ' · ' + p.done + '/' + p.total + ' צעדים' : '');
+      return '<a class="row" href="books/' + esc(b.slug) + '"><h3>' + esc(b.title) + '</h3>' + L.ring(pct, 'נקרא ' + pct + '%') + '<span class="by">' + line + '</span></a>';
+    }).join('') : '<p class="empty">לא נמצאו ספרים</p>';
+  }
+  q.addEventListener('input', render);
+  render();
+  Promise.all(books.map(L.pageOf)).then(function(pages){
+    books.forEach(function(b, i){ var r = L.readingOf(b, pages[i]); reads[b.slug] = { done: r.done, total: r.total }; });
+    render();
+  });
+})();
+</script>
+</body>
+</html>
