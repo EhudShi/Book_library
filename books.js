@@ -2,6 +2,16 @@
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
+    slug: "thinking-fast-slow",
+    title: "לחשוב מהר, לחשוב לאט",
+    original: "Thinking, Fast and Slow",
+    author: "דניאל כהנמן",
+    category: "חשיבה",
+    added: "2026-12-01",
+    color: "#5b4a9e",
+    blurb: "שתי מערכות חשיבה: מהירה ואוטומטית מול איטית וזהירה. עיגון, \"מה שרואים זה כל מה שיש\", שנאת הפסד, ופרה-מורטם כדי לעצור לפני החלטה מוטה."
+  },
+  {
     slug: "atomic-habits",
     title: "הרגלים אטומיים",
     original: "Atomic Habits",
