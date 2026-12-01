@@ -2,6 +2,16 @@
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
+    slug: "money-master-the-game",
+    title: "כסף: לשלוט במשחק",
+    original: "Money: Master the Game",
+    author: "טוני רובינס",
+    category: "כסף",
+    added: "2026-12-01",
+    color: "#2f6b4f",
+    blurb: "חופש כלכלי מתחיל בהחלטה לחסוך אוטומטית ולהשקיע בעקביות: קרן חופש, ריבית דריבית, מספר יעד מציאותי, פיזור, וזהירות מעסקאות טובות מדי."
+  },
+  {
     slug: "thinking-fast-slow",
     title: "לחשוב מהר, לחשוב לאט",
     original: "Thinking, Fast and Slow",
