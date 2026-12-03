@@ -2,6 +2,16 @@
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
+    slug: "how-to-build-a-car",
+    title: "איך לבנות מכונית",
+    original: "How to Build a Car",
+    author: "אדריאן ניואי",
+    category: "הנדסה",
+    added: "2026-12-03",
+    color: "#a9442a",
+    blurb: "המהנדס מאחורי עשר אליפויות בפורמולה 1: לקרוא את החוקים מילה במילה, לבדוק את המדידה לפני שמפקפקים בעצמך, לקחת אחריות ולשנות את המערכת, ולמצוא מרחב בתוך המגבלות."
+  },
+  {
     slug: "design-for-the-real-world",
     title: "עיצוב לעולם האמיתי",
     original: "Design for the Real World",
