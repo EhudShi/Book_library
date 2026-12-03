@@ -2,6 +2,16 @@
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
+    slug: "design-for-the-real-world",
+    title: "עיצוב לעולם האמיתי",
+    original: "Design for the Real World",
+    author: "ויקטור פפאנק",
+    category: "עיצוב",
+    added: "2026-12-03",
+    color: "#2f6670",
+    blurb: "עיצוב הוא אחריות, לא רק אסתטיקה: צרכים לפני רצונות, שישה מבחנים לעיצוב טוב, חמישה מיתוסים של מעצבים, והשפעה על הסביבה לפני רווח מהיר."
+  },
+  {
     slug: "money-master-the-game",
     title: "כסף: לשלוט במשחק",
     original: "Money: Master the Game",
