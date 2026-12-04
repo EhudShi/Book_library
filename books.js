@@ -2,6 +2,16 @@
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
+    slug: "toyota-way",
+    title: "הדרך של טויוטה",
+    original: "The Toyota Way",
+    author: "ג׳פרי לייקר",
+    category: "ניהול",
+    added: "2026-12-04",
+    color: "#a3352a",
+    blurb: "שיפור מתמיד וכבוד לאנשים: שמונת סוגי הבזבוז, 14 העקרונות של שיטת הייצור של טויוטה, לראות את המצב בעיניים, להחליט לאט ולבצע מהר, ומיפוי זרם ערך."
+  },
+  {
     slug: "bullet-journal-method",
     title: "שיטת הבולט ז׳ורנל",
     original: "The Bullet Journal Method",
