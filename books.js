@@ -2,6 +2,16 @@
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
+    slug: "visual-thinking",
+    title: "חשיבה חזותית",
+    original: "Visual Thinking",
+    author: "טמפל גרנדין",
+    category: "חשיבה",
+    added: "2026-12-03",
+    color: "#5a4a8a",
+    blurb: "לא כולם חושבים במילים: הרצף בין חשיבה מילולית לחזותית, שני סוגי החושבים החזותיים, איך בתי הספר מסננים אותם החוצה, ולמה חברה זקוקה לכל סוגי המוחות."
+  },
+  {
     slug: "how-to-build-a-car",
     title: "איך לבנות מכונית",
     original: "How to Build a Car",
