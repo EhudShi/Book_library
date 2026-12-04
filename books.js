@@ -2,6 +2,16 @@
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
+    slug: "bullet-journal-method",
+    title: "שיטת הבולט ז׳ורנל",
+    original: "The Bullet Journal Method",
+    author: "ריידר קרול",
+    category: "התארגנות",
+    added: "2026-12-04",
+    color: "#3d6b4a",
+    blurb: "מחברת אחת שהיא רשימת משימות, יומן ומתכנן: חמשת רכיבי היומן, התאמה אישית, הרגל כתיבה קליל, \"הגירה\" של משימות, איקיגאי ותשומת לב לזמן ולהישגים."
+  },
+  {
     slug: "visual-thinking",
     title: "חשיבה חזותית",
     original: "Visual Thinking",
