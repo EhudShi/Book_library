@@ -2,6 +2,16 @@
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
+    slug: "raising-securely-attached-kids",
+    title: "לגדל ילדים עם התקשרות בטוחה",
+    original: "Raising Securely Attached Kids",
+    author: "אלי הארווד",
+    category: "הורות",
+    added: "2026-12-09",
+    color: "#8a4a6b",
+    blurb: "ההורה הוא פקח הטיסה, לא הטייס: אהבה ללא תנאים, ארבעה דפוסי התקשרות, למה מקל וגזר מזיקים, ויסות משותף שבונה ביטחון עצמי, תיקון אחרי ריב, ומתי לשחרר."
+  },
+  {
     slug: "toyota-way",
     title: "הדרך של טויוטה",
     original: "The Toyota Way",
