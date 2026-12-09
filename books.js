@@ -2,6 +2,16 @@
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
+    slug: "discover-your-career-type",
+    title: "גלו את סוג הקריירה שלכם",
+    original: "Discover Your Career Type",
+    author: "על בסיס מודל RIASEC של ג׳ון הולנד",
+    category: "קריירה",
+    added: "2026-12-09",
+    color: "#2f5f8a",
+    blurb: "ששה סוגי עבודה: מעשי, חוקר, אמנותי, חברתי, יזמי ומסודר. מה נותן לכם אנרגיה, עם צעדים מסאבאג׳, פיינמן, אדם גרנט, דניאל פינק וגוואנדה כדי להכניס יותר ממנו לעבודה הנוכחית."
+  },
+  {
     slug: "raising-securely-attached-kids",
     title: "לגדל ילדים עם התקשרות בטוחה",
     original: "Raising Securely Attached Kids",
