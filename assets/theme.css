@@ -1,5 +1,5 @@
 /* Shared design tokens for the whole site. Direction "ספרייה לקריאה" (2026-12-01): an app shell (bottom tab bar) around reading;
-   applying steps is a bonus. Type: Bona Nova only for big titles (book and chapter names), Heebo for everything else.
+   applying steps is a bonus. Type: Secular One (single weight, 400) only for big titles (book and chapter names), Heebo for everything else.
    Palette "שמיים ומשמש": sky (#B9DCEB) and apricot (#F6C9A8) are fills only; text, outlines and progress use --fg for AA contrast.
    Four display modes: auto (follows the device), light, dark, and e-ink (pure black on white, no motion, larger serif reading text).
    assets/theme.js sets data-theme on <html> before the page paints. */
@@ -14,7 +14,7 @@
   --primary:#B9DCEB; --on-primary:#263E50; --primary-soft:#d9ecf4;
   --highlight:#F6C9A8; --on-highlight:#263E50;
   --font:"Heebo",system-ui,sans-serif;        /* interface and reading text */
-  --display:"Bona Nova","Heebo",serif;        /* big titles only: book name, chapter name. Never for buttons or long text */
+  --display:"Secular One","Heebo",sans-serif; /* single weight (400), never bold it. Big titles only: book name, chapter name. Never for buttons or long text */
   --serif:var(--display);                     /* kept for older book pages */
   --read:var(--font);                         /* running text of a summary; e-ink switches it to a book serif */
   --tabbar:64px;
