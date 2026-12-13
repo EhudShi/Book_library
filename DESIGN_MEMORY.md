@@ -8,7 +8,7 @@ Reading is the center; applying steps is a bonus. App shell with a bottom tab ba
 - Book page: header with chapters / minutes / read count and a continue button; tabs פרקים (table of contents with read state) / רעיונות / צעדים.
 - Reader: one chapter at a time (#sN in the URL, so Back works), progress line, swipe right or arrow-left for the next chapter, chapter counts as read at its end, one open step at the end of every chapter, tab bar hides while scrolling down.
 - Checking a step pops the box (200ms) and shows a short toast. Both are off in e-ink and reduced motion.
-- Type: Bona Nova only for big titles (book and chapter names, with lining numerals), Heebo for everything else including reading text. E-ink modes still read in Frank Ruhl Libre. Ploni can replace Heebo once licensed woff2 files exist.
+- Type: Secular One (single weight, 400) only for big titles (book and chapter names, with lining numerals), Heebo for everything else including reading text. E-ink modes still read in Frank Ruhl Libre. Ploni can replace Heebo once licensed woff2 files exist.
 - Local storage keys: lib:read:<slug> {read[], last}, lib:readp:<slug>, lib:last {slug, ch}, plus the older lib:steps / lib:progress.
 
 ## Previous direction: "התוכנית שלי" (2026-11-29 to 2026-12-01)
@@ -33,6 +33,7 @@ E-ink night (`eink-dark`, added 2026-11-30): the same rules reversed, white on p
 - Upgrade round 2026-11-30: A "קריאה עמוקה" and B "אפליקציה בכיס" were merged into the current direction; C "יומן יישום" (notes per step) postponed until notes can sync between devices.
 - "ספר פתוח" (editorial, Bellefair) and "חפיסה" (full-screen card stack with tab bar): offered 2026-11-29, user chose "התוכנית שלי".
 - Fredoka headings were used 2026-11-26 to 11-29; dropped with direction B (single family). Restoring it is a one-token change (--serif / heading font).
+- Bona Nova titles (2026-12-01 to 12-13) replaced by Secular One at the user's request. Bona Nova needed lining-nums; Secular One has one weight, so display elements are set to 400.
 
 ## Rules for new book pages
 Copy an existing `books/*.html` so the head keeps `theme.js`, the fonts link, `book.css`, `book.js` and the mode select in `.topnav`. Use `:root:not([data-theme])` (not `:not([data-theme="light"])`) for per-book dark colors, and give any colored text an e-ink override.

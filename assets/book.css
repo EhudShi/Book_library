@@ -14,7 +14,7 @@
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   display:flex;flex-direction:column;gap:24px}
 h1,h2,h3{font-family:var(--font);text-wrap:balance;margin:0;line-height:1.25}
-h1{font-family:var(--display);font-size:clamp(30px,7vw,42px);font-weight:700;line-height:1.15}
+h1{font-family:var(--display);font-size:clamp(30px,7vw,42px);font-weight:400;line-height:1.15}
 h2{font-size:21px;font-weight:700;display:flex;gap:10px;align-items:center}
 h2 .n{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--outline);color:var(--fg);display:grid;place-items:center;font-size:14px;font-weight:700;font-family:var(--font);font-variant-numeric:tabular-nums}
 p{margin:0}
@@ -81,7 +81,7 @@ blockquote cite{display:block;font-style:normal;font-size:14px;margin-top:4px}
 .rhead span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .rhead button{font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;cursor:pointer}
 .reader section{border-top:0;padding-top:0}
-.reader section h2{font-family:var(--display);font-size:clamp(26px,6vw,32px);line-height:1.2}
+.reader section h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.2}
 .reader section h2 .n{display:none}
 .try{display:flex;flex-direction:column;gap:8px;border:2px solid var(--outline);border-radius:var(--r);background:var(--surface);padding:14px}
 .try > b{font-size:14px}
@@ -90,7 +90,7 @@ blockquote cite{display:block;font-style:normal;font-size:14px;margin-top:4px}
 .next{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:14px}
 .next button{font:inherit;color:var(--fg);background:none;border:0;padding:6px 0;cursor:pointer;text-align:start;min-height:44px}
 .next .fwd{font-weight:700;font-size:16px}
-.next .fwd b{font-family:var(--display);font-size:18px}
+.next .fwd b{font-family:var(--display);font-weight:400;font-size:18px}
 .next .back{color:var(--muted);font-size:14px}
 .next .hint{display:block;color:var(--muted);font-size:13px;font-weight:400}
 section[hidden],.topnav[hidden],.try[hidden]{display:none}
