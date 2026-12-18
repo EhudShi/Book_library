@@ -2,6 +2,16 @@
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
+    slug: "deep-work",
+    title: "עבודה עמוקה",
+    original: "Deep Work",
+    author: "קל ניופורט",
+    category: "פרודוקטיביות",
+    added: "2026-12-18",
+    color: "#3d4f7a",
+    blurb: "ריכוז בלי הסחות הוא מיומנות נדירה ולכן יקרה: שארית קשב, ארבעת הכללים (לעבוד לעומק, לאמץ שעמום, לעזוב רשתות, לייבש את הרדוד), ארבע גישות לשגרה ובטלה מתוכננת."
+  },
+  {
     slug: "discover-your-career-type",
     title: "גלו את סוג הקריירה שלכם",
     original: "Discover Your Career Type",
