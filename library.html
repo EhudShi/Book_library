@@ -23,6 +23,26 @@
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:inherit;font-size:14px;font-weight:500;padding:4px 14px;min-height:36px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+/* Book icon: only rows whose book has one get the extra column, so a missing icon leaves no gap */
+#grid .row.has-icon{grid-template-columns:48px minmax(0,1fr) auto}
+.row .icon{grid-column:1;grid-row:1/span 2;width:48px;height:48px;object-fit:contain}
+.row.has-icon h3,.row.has-icon .by{grid-column:2}
+.row.has-icon .ring{grid-column:3}
+:root[data-theme^="eink"] .row .icon{filter:grayscale(1) contrast(1.4)}
+/* Finished books */
+.done-h{font-size:19px;font-weight:700;margin:28px 0 6px}
+.ring .tick{display:block;width:20px;height:20px;position:static;transform:none;fill:none;stroke:var(--fg);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+/* Ring fill: two clipped half rings and a round tip, all turned with transform only. Removed when the fill ends */
+.ring.filling .p{opacity:0}
+.sweep,.sweep .half,.sweep i{position:absolute;inset:0}
+.sweep .half{inset:0 0 0 50%;overflow:hidden}
+.sweep .half+.half{inset:0 50% 0 0}
+.sweep .half i{width:48px;inset:0 auto 0 -24px;transform:rotate(0)}
+.sweep .half+.half i{left:0}
+.sweep i::before{content:"";position:absolute;inset:1.667px;border-radius:50%;border:4.667px solid var(--fg);clip-path:inset(0 50% 0 0)}
+.sweep .half+.half i::before{clip-path:inset(0 0 0 50%)}
+.sweep .tip::before,.sweep .start::before{inset:1.667px auto auto calc(50% - 2.333px);width:4.667px;height:4.667px;border:0;background:var(--fg);clip-path:none}
+.halo{position:absolute;inset:0;border-radius:50%;border:3px solid var(--highlight);opacity:0;pointer-events:none}
 </style>
 </head>
 <body data-tab="lib">
@@ -49,7 +69,10 @@
 (function(){
   var L = window.LIB, books = L.books, esc = L.esc, store = L.store;
   var grid = document.getElementById('grid'), q = document.getElementById('q'), chips = document.getElementById('chips');
-  var active = 'הכול', reads = {};
+  var active = 'הכול', reads = {}, rows = {}, watcher;
+  var DONE_STYLE = new URLSearchParams(location.search).get('done') || 'mark';
+  var doneTitle = document.createElement('h2'); doneTitle.className = 'done-h'; doneTitle.textContent = 'סיימתי';
+  var empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'לא נמצאו ספרים';
   var cats = ['הכול'].concat(books.map(function(b){ return b.category; }).filter(function(c, i, a){ return c && a.indexOf(c) === i; }));
   cats.forEach(function(c){
     var btn = document.createElement('button'); btn.className = 'chip'; btn.type = 'button'; btn.textContent = c;
@@ -65,21 +88,97 @@
     });
     var total = books.length;
     document.getElementById('count').textContent = (list.length === total ? '' : list.length + ' מתוך ') + (total === 1 ? 'ספר אחד' : total + ' ספרים');
-    grid.innerHTML = list.length ? list.map(function(b){
-      var r = reads[b.slug] || store.get('lib:readp:' + b.slug) || { done: 0, total: 0 };
-      var pct = r.total ? Math.round(100 * r.done / r.total) : 0;
-      var p = store.get('lib:progress:' + b.slug);
-      var line = esc(b.author) + ' · ' + esc(b.category) + (r.total ? ' · ' + (r.done === r.total ? 'נקרא' : r.done ? r.done + '/' + r.total + ' פרקים' : r.total + ' פרקים') : '') +
-        (p && p.done ? ' · ' + p.done + '/' + p.total + ' צעדים' : '');
-      return '<a class="row" href="books/' + esc(b.slug) + '"><h3>' + esc(b.title) + '</h3>' + L.ring(pct, 'נקרא ' + pct + '%') + '<span class="by">' + line + '</span></a>';
-    }).join('') : '<p class="empty">לא נמצאו ספרים</p>';
+    var open = list, fin = [];
+    if (DONE_STYLE === 'group'){
+      open = list.filter(function(b){ return !isDone(b); }); fin = list.filter(isDone);
+    }
+    var nodes = open.map(rowOf);
+    if (fin.length) nodes = nodes.concat(doneTitle, fin.map(rowOf));
+    if (!nodes.length) nodes = [empty];
+    // Rows that did not change stay in place, so a running ring fill or a loaded icon is not restarted
+    if (nodes.length !== grid.children.length || nodes.some(function(n, i){ return grid.children[i] !== n; }))
+      grid.replaceChildren.apply(grid, nodes);
+  }
+
+  function stateOf(b){ return reads[b.slug] || store.get('lib:readp:' + b.slug) || { done: 0, total: 0 }; }
+  function isDone(b){ var r = stateOf(b); return r.total > 0 && r.done === r.total; }
+  function rowOf(b){
+    var r = stateOf(b), pct = r.total ? Math.round(100 * r.done / r.total) : 0, p = store.get('lib:progress:' + b.slug);
+    var line = esc(b.author) + ' · ' + esc(b.category) + (r.total ? ' · ' + (isDone(b) ? 'נקרא' : r.done ? r.done + '/' + r.total + ' פרקים' : r.total + ' פרקים') : '') +
+      (p && p.done ? ' · ' + p.done + '/' + p.total + ' צעדים' : '');
+    var src = 'assets/icons/' + esc(b.icon);
+    var icon = b.icon ? '<img class="icon" src="' + src + '.webp" srcset="' + src + '.webp 96w, ' + src + '-2x.webp 192w" sizes="48px" width="48" height="48" alt="" loading="lazy" decoding="async">' : '';
+    var html = icon + '<h3>' + esc(b.title) + '</h3>' + L.ring(pct, 'נקרא ' + pct + '%') + '<span class="by">' + line + '</span>';
+    var old = rows[b.slug];
+    if (old && old.html === html) return old.el;
+    var el = document.createElement('a');
+    el.className = 'row' + (icon ? ' has-icon' : ''); el.href = 'books/' + b.slug; el.innerHTML = html;
+    if (icon) el.querySelector('.icon').onerror = function(){ this.remove(); el.classList.remove('has-icon'); };
+    if (DONE_STYLE === 'mark' && isDone(b)) el.querySelector('.ring > span').innerHTML = '<svg class="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg>';
+    el.book = b; rows[b.slug] = { el: el, html: html, pct: pct };
+    if (watcher) watcher.observe(el);
+    return el;
+  }
+
+  /* ---------- Motion: transform and opacity only, off in e-ink and reduced motion ---------- */
+  function still(){
+    return !Element.prototype.animate || matchMedia('(prefers-reduced-motion:reduce)').matches ||
+      /^eink/.test(document.documentElement.getAttribute('data-theme') || '');
+  }
+  function fill(ring, pct){
+    if (!pct || ring.classList.contains('filling')) return Promise.resolve();
+    var sweep = document.createElement('span');
+    sweep.className = 'sweep'; sweep.setAttribute('aria-hidden', 'true');
+    sweep.innerHTML = '<span class="half"><i></i></span><span class="half"><i></i></span><i class="start"></i><i class="tip"></i>';
+    ring.appendChild(sweep); ring.classList.add('filling');
+    var first = [], second = [], tip = [], N = 24, end = pct * 3.6;
+    for (var k = 0; k <= N; k++){
+      var a = end * (1 - Math.pow(1 - k / N, 3));
+      first.push({ transform: 'rotate(' + Math.min(a, 180) + 'deg)' });
+      second.push({ transform: 'rotate(' + Math.max(a - 180, 0) + 'deg)' });
+      tip.push({ transform: 'rotate(' + a + 'deg)' });
+    }
+    var t = { duration: 700, fill: 'both' }, i = sweep.querySelectorAll('i');
+    i[0].animate(first, t); i[1].animate(second, t);
+    return i[3].animate(tip, t).finished.catch(function(){}).then(function(){ sweep.remove(); ring.classList.remove('filling'); });
+  }
+  function celebrate(ring){
+    var halo = document.createElement('span'); halo.className = 'halo'; halo.setAttribute('aria-hidden', 'true');
+    ring.appendChild(halo);
+    ring.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease-out' });
+    halo.animate([{ transform: 'scale(.9)', opacity: 1 }, { transform: 'scale(1.45)', opacity: 0 }], { duration: 700, easing: 'ease-out' })
+      .finished.catch(function(){}).then(function(){ halo.remove(); });
+  }
+  // On entering the screen the visible rings fill up. A finished book is celebrated once, the first time its row is seen.
+  function enter(){
+    if (watcher) watcher.disconnect();
+    if (!window.IntersectionObserver) return;
+    var firstLook = true;
+    watcher = new IntersectionObserver(function(entries){
+      var filling = firstLook; firstLook = false;
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        watcher.unobserve(e.target);
+        var b = e.target.book, now = rows[b.slug], ring = now.el.querySelector('.ring'), key = 'lib:cheered:' + b.slug;
+        var cheer = isDone(b) && !store.get(key);
+        if (cheer) store.set(key, true);
+        if (still()) return;
+        (filling || cheer ? fill(ring, now.pct) : Promise.resolve()).then(function(){ if (cheer) celebrate(ring); });
+      });
+    }, { threshold: .6 });
+    books.forEach(function(b){ var r = rows[b.slug]; if (r) watcher.observe(r.el); });
+  }
+
+  function refresh(){
+    return Promise.all(books.map(L.pageOf)).then(function(pages){
+      books.forEach(function(b, i){ var r = L.readingOf(b, pages[i]); if (r.total) reads[b.slug] = { done: r.done, total: r.total }; });
+      render();
+    });
   }
   q.addEventListener('input', render);
-  render();
-  Promise.all(books.map(L.pageOf)).then(function(pages){
-    books.forEach(function(b, i){ var r = L.readingOf(b, pages[i]); reads[b.slug] = { done: r.done, total: r.total }; });
-    render();
-  });
+  render(); enter(); refresh();
+  // Coming back with the Back button restores the old page: read the progress again
+  window.addEventListener('pageshow', function(e){ if (e.persisted) refresh().then(enter); });
 })();
 </script>
 </body>
