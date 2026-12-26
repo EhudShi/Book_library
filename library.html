@@ -29,8 +29,7 @@
 .row.has-icon h3,.row.has-icon .by{grid-column:2}
 .row.has-icon .ring{grid-column:3}
 :root[data-theme^="eink"] .row .icon{filter:grayscale(1) contrast(1.4)}
-/* Finished books */
-.done-h{font-size:19px;font-weight:700;margin:28px 0 6px}
+/* Finished book: a quiet tick inside the ring */
 .ring .tick{display:block;width:20px;height:20px;position:static;transform:none;fill:none;stroke:var(--fg);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 /* Ring fill: two clipped half rings and a round tip, all turned with transform only. Removed when the fill ends */
 .ring.filling .p{opacity:0}
@@ -70,8 +69,6 @@
   var L = window.LIB, books = L.books, esc = L.esc, store = L.store;
   var grid = document.getElementById('grid'), q = document.getElementById('q'), chips = document.getElementById('chips');
   var active = 'הכול', reads = {}, rows = {}, watcher;
-  var DONE_STYLE = new URLSearchParams(location.search).get('done') || 'mark';
-  var doneTitle = document.createElement('h2'); doneTitle.className = 'done-h'; doneTitle.textContent = 'סיימתי';
   var empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'לא נמצאו ספרים';
   var cats = ['הכול'].concat(books.map(function(b){ return b.category; }).filter(function(c, i, a){ return c && a.indexOf(c) === i; }));
   cats.forEach(function(c){
@@ -88,13 +85,7 @@
     });
     var total = books.length;
     document.getElementById('count').textContent = (list.length === total ? '' : list.length + ' מתוך ') + (total === 1 ? 'ספר אחד' : total + ' ספרים');
-    var open = list, fin = [];
-    if (DONE_STYLE === 'group'){
-      open = list.filter(function(b){ return !isDone(b); }); fin = list.filter(isDone);
-    }
-    var nodes = open.map(rowOf);
-    if (fin.length) nodes = nodes.concat(doneTitle, fin.map(rowOf));
-    if (!nodes.length) nodes = [empty];
+    var nodes = list.length ? list.map(rowOf) : [empty];
     // Rows that did not change stay in place, so a running ring fill or a loaded icon is not restarted
     if (nodes.length !== grid.children.length || nodes.some(function(n, i){ return grid.children[i] !== n; }))
       grid.replaceChildren.apply(grid, nodes);
@@ -114,7 +105,7 @@
     var el = document.createElement('a');
     el.className = 'row' + (icon ? ' has-icon' : ''); el.href = 'books/' + b.slug; el.innerHTML = html;
     if (icon) el.querySelector('.icon').onerror = function(){ this.remove(); el.classList.remove('has-icon'); };
-    if (DONE_STYLE === 'mark' && isDone(b)) el.querySelector('.ring > span').innerHTML = '<svg class="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg>';
+    if (isDone(b)) el.querySelector('.ring > span').innerHTML = '<svg class="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg>';
     el.book = b; rows[b.slug] = { el: el, html: html, pct: pct };
     if (watcher) watcher.observe(el);
     return el;
