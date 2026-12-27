@@ -1,8 +1,10 @@
 // רשימת הספרים בספרייה. כדי להוסיף ספר: שמים את קובץ ה-HTML בתיקייה books/ ומוסיפים כאן שורה.
+// "icon" (רשות): שם קובץ ב-assets/icons בלי סיומת. צריך שני קבצים: <icon>.webp (96px) ו-<icon>-2x.webp (192px).
 // Newest first. "color" is the book spine color on the library shelf.
 window.BOOKS = [
   {
     slug: "deep-work",
+    icon: "deep-work",
     title: "עבודה עמוקה",
     original: "Deep Work",
     author: "קל ניופורט",
@@ -13,6 +15,7 @@ window.BOOKS = [
   },
   {
     slug: "discover-your-career-type",
+    icon: "discover-your-career-type",
     title: "גלו את סוג הקריירה שלכם",
     original: "Discover Your Career Type",
     author: "על בסיס מודל RIASEC של ג׳ון הולנד",
@@ -23,6 +26,7 @@ window.BOOKS = [
   },
   {
     slug: "raising-securely-attached-kids",
+    icon: "raising-securely-attached-kids",
     title: "לגדל ילדים עם התקשרות בטוחה",
     original: "Raising Securely Attached Kids",
     author: "אלי הארווד",
@@ -33,6 +37,7 @@ window.BOOKS = [
   },
   {
     slug: "toyota-way",
+    icon: "toyota-way",
     title: "הדרך של טויוטה",
     original: "The Toyota Way",
     author: "ג׳פרי לייקר",
@@ -43,6 +48,7 @@ window.BOOKS = [
   },
   {
     slug: "bullet-journal-method",
+    icon: "bullet-journal-method",
     title: "שיטת הבולט ז׳ורנל",
     original: "The Bullet Journal Method",
     author: "ריידר קרול",
@@ -53,6 +59,7 @@ window.BOOKS = [
   },
   {
     slug: "visual-thinking",
+    icon: "visual-thinking",
     title: "חשיבה חזותית",
     original: "Visual Thinking",
     author: "טמפל גרנדין",
@@ -63,6 +70,7 @@ window.BOOKS = [
   },
   {
     slug: "how-to-build-a-car",
+    icon: "how-to-build-a-car",
     title: "איך לבנות מכונית",
     original: "How to Build a Car",
     author: "אדריאן ניואי",
@@ -73,6 +81,7 @@ window.BOOKS = [
   },
   {
     slug: "design-for-the-real-world",
+    icon: "design-for-the-real-world",
     title: "עיצוב לעולם האמיתי",
     original: "Design for the Real World",
     author: "ויקטור פפאנק",
@@ -83,6 +92,7 @@ window.BOOKS = [
   },
   {
     slug: "money-master-the-game",
+    icon: "money-master-the-game",
     title: "כסף: לשלוט במשחק",
     original: "Money: Master the Game",
     author: "טוני רובינס",
@@ -93,6 +103,7 @@ window.BOOKS = [
   },
   {
     slug: "thinking-fast-slow",
+    icon: "thinking-fast-slow",
     title: "לחשוב מהר, לחשוב לאט",
     original: "Thinking, Fast and Slow",
     author: "דניאל כהנמן",
@@ -103,6 +114,7 @@ window.BOOKS = [
   },
   {
     slug: "atomic-habits",
+    icon: "atomic-habits",
     title: "הרגלים אטומיים",
     original: "Atomic Habits",
     author: "ג׳יימס קליר",
@@ -113,6 +125,7 @@ window.BOOKS = [
   },
   {
     slug: "introverted-leader",
+    icon: "introverted-leader",
     title: "זה בסדר להיות מנהל מופנם",
     original: "It's Okay to be an Introverted Leader",
     author: "מדריך Headway",
@@ -123,6 +136,7 @@ window.BOOKS = [
   },
   {
     slug: "happiest-toddler",
+    icon: "happiest-toddler",
     title: "הפעוט המאושר בשכונה",
     original: "The Happiest Toddler on the Block",
     author: "ד״ר הארווי קארפ",
@@ -133,6 +147,7 @@ window.BOOKS = [
   },
   {
     slug: "80-20-principle",
+    icon: "80-20-principle",
     title: "עקרון 80/20",
     original: "The 80/20 Principle",
     author: "ריצ׳רד קוך",

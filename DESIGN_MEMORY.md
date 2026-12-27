@@ -8,6 +8,7 @@ Reading is the center; applying steps is a bonus. App shell with a bottom tab ba
 - Book page: header with chapters / minutes / read count and a continue button; tabs פרקים (table of contents with read state) / רעיונות / צעדים.
 - Reader: one chapter at a time (#sN in the URL, so Back works), progress line, swipe right or arrow-left for the next chapter, chapter counts as read at its end, one open step at the end of every chapter, tab bar hides while scrolling down.
 - Checking a step pops the box (200ms) and shows a short toast. Both are off in e-ink and reduced motion.
+- Library list (2026-12-26): each book has a small 3D icon of its idea, not its cover (field `icon` in books.js, decorative, alt=""). Style for new icons: soft matte clay 3D, rounded chunky shape, three-quarter view from slightly above, soft top light, only #B9DCEB / #7FA3B8 / #263E50, no shadow, transparent background, shown at 48px. Rings fill once on entering; a finished book shows a quiet tick in the ring and gets one short celebration (lib:cheered:<slug>). Motion is transform and opacity only, off in e-ink and reduced motion.
 - Type: Secular One (single weight, 400) only for big titles (book and chapter names, with lining numerals), Heebo for everything else including reading text. E-ink modes still read in Frank Ruhl Libre. Ploni can replace Heebo once licensed woff2 files exist.
 - Local storage keys: lib:read:<slug> {read[], last}, lib:readp:<slug>, lib:last {slug, ch}, plus the older lib:steps / lib:progress.
 
