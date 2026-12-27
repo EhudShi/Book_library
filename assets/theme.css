@@ -84,8 +84,7 @@ body.has-tabs{padding-bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px
 .tabbar .badge:empty{display:none}
 @media (prefers-reduced-motion:no-preference){.tabbar{transition:transform .25s ease}}
 body.bar-hidden .tabbar{transform:translateY(110%)}
-@media (min-width:900px){.tabbar{inset-inline:auto 50%;transform:translateX(50%);width:480px;border:1.5px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}
-  body.bar-hidden .tabbar{transform:translate(50%,110%)}}
+@media (min-width:900px){.tabbar{width:480px;margin-inline:auto;border:1.5px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}
 
 /* ---------- Toast: short confirmation after checking a step ---------- */
 .toast{position:fixed;inset-inline:16px;bottom:calc(var(--tabbar) + 12px + env(safe-area-inset-bottom,0px));z-index:45;max-width:440px;margin-inline:auto;
